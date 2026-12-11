@@ -486,9 +486,7 @@ h1 {
             My favorite moments with you
         </p>
 
-        <div class="photo-list" id="photoList">
-
-        </div>
+        <div class="photo-list" id="photoList"></div>
 
         <div class="love-message">
 
@@ -516,7 +514,7 @@ h1 {
 
 /* TYPING EFFECT */
 
-const phrase = "احلي حاجه ادخلي بيها 2027🎄🎅";
+const phrase = "احلي حاجه ادخل بيها 2027🎄🎅";
 
 const typedText = document.getElementById("typedText");
 
@@ -589,8 +587,6 @@ for(let i=1;i<=10;i++) {
 
     const img = document.createElement("img");
 
-    // Images are in the repository root
-
     img.src = `${i}.jpg`;
 
     img.alt = `Our memory ${i}`;
@@ -625,8 +621,13 @@ for(let i=1;i<=10;i++) {
 const searchButton = document.getElementById("searchButton");
 const song = document.getElementById("loveSong");
 
+let searchStarted = false;
+
 searchButton.addEventListener("click", async function() {
 
+    if (searchStarted) return;
+
+    searchStarted = true;
     searchButton.disabled = true;
 
     document.getElementById("welcome").style.display = "none";
@@ -636,7 +637,7 @@ searchButton.addEventListener("click", async function() {
 
     try {
 
-        // Wait for the audio metadata
+        // Wait until the browser loads the audio duration
         if (song.readyState < 1) {
 
             await new Promise((resolve, reject) => {
@@ -650,14 +651,14 @@ searchButton.addEventListener("click", async function() {
 
         }
 
-        // Check that the audio is longer than 13 seconds
-        if (!Number.isFinite(song.duration) || song.duration <= 13) {
-            throw new Error("Audio is shorter than 13 seconds");
+        if (song.duration <= 13) {
+            throw new Error("The audio file is shorter than 13 seconds.");
         }
 
-        // Pause and seek to second 13
+        // Pause before changing the playback position
         song.pause();
 
+        // Wait until the browser finishes seeking to 13 seconds
         await new Promise((resolve, reject) => {
 
             const onSeeked = () => {
@@ -667,7 +668,7 @@ searchButton.addEventListener("click", async function() {
 
             const onError = () => {
                 cleanup();
-                reject(new Error("Could not seek audio"));
+                reject(new Error("Audio seeking failed."));
             };
 
             const cleanup = () => {
@@ -680,24 +681,19 @@ searchButton.addEventListener("click", async function() {
 
             song.currentTime = 13;
 
-            // Handle the case where the browser is already at the target
-            if (Math.abs(song.currentTime - 13) < 0.1 && song.readyState >= 2) {
-                cleanup();
-                resolve();
-            }
-
         });
 
-        // Play only after the seek has completed
+        // Start playing only after reaching second 13
         await song.play();
 
     } catch (error) {
 
-        console.log("Audio error:", error);
+        console.log("Audio playback error:", error);
 
     }
 
-    // Show results after loading
+    // Show results after 2.6 seconds
+
     setTimeout(function() {
 
         document.getElementById("loading").style.display = "none";
