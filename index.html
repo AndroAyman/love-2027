@@ -3,12 +3,11 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffe8f0">
 
-<title>A Little Surprise For You ❤️</title>
+<title>A Little Surprise For You</title>
 
 <style>
 
@@ -37,7 +36,6 @@ body {
     padding: 20px;
     position: relative;
     overflow: hidden;
-
     background: linear-gradient(
         145deg,
         #fff0f5,
@@ -51,15 +49,11 @@ body {
     max-width: 650px;
     text-align: center;
     padding: 45px 20px;
-
     background: rgba(255,255,255,0.35);
     border: 1px solid rgba(255,255,255,0.8);
     border-radius: 30px;
-
     backdrop-filter: blur(8px);
-
     box-shadow: 0 15px 45px rgba(200,90,140,.12);
-
     z-index: 2;
 }
 
@@ -85,15 +79,12 @@ h1 {
 .search-box {
     display: flex;
     align-items: center;
-
     background: white;
     border: 1px solid #f4c7d9;
     border-radius: 18px;
-
     padding: 18px;
     min-height: 65px;
     margin-bottom: 28px;
-
     box-shadow: 0 7px 20px rgba(180,90,130,.1);
 }
 
@@ -120,9 +111,7 @@ h1 {
 }
 
 @keyframes blink {
-    50% {
-        opacity: 0;
-    }
+    50% { opacity: 0; }
 }
 
 /* SEARCH BUTTON */
@@ -130,36 +119,19 @@ h1 {
 #searchButton {
     border: none;
     border-radius: 50px;
-
     padding: 15px 45px;
-
     color: white;
     font-size: 18px;
     font-weight: bold;
-
-    background: linear-gradient(
-        135deg,
-        #ff70ad,
-        #ed2784
-    );
-
+    background: linear-gradient(135deg,#ff70ad,#ed2784);
     box-shadow: 0 8px 25px rgba(237,39,132,.3);
-
     cursor: pointer;
-
     animation: pulse 1.4s infinite;
 }
 
 @keyframes pulse {
-
-    0%,100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.09);
-    }
-
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
 }
 
 .note {
@@ -173,65 +145,47 @@ h1 {
 .falling {
     position: absolute;
     top: -40px;
-
     animation: fall linear infinite;
-
     pointer-events: none;
     z-index: 1;
     opacity: .35;
 }
 
 @keyframes fall {
-
     to {
         transform: translateY(110vh) rotate(360deg);
     }
-
 }
 
 /* LOADING SCREEN */
 
 #loading {
     display: none;
-
     min-height: 100vh;
-
     justify-content: center;
     align-items: center;
-
     text-align: center;
-
     background: #fff0f5;
 }
 
 .loader {
     width: 55px;
     height: 55px;
-
     border: 5px solid #f8cddd;
     border-top-color: #ed3989;
-
     border-radius: 50%;
-
     animation: spin .8s linear infinite;
-
     margin: auto;
 }
 
 @keyframes spin {
-
-    to {
-        transform: rotate(360deg);
-    }
-
+    to { transform: rotate(360deg); }
 }
 
 .loading-text {
     margin-top: 25px;
-
     font-family: Georgia, serif;
     font-size: 22px;
-
     color: #914666;
 }
 
@@ -239,11 +193,8 @@ h1 {
 
 #results {
     display: none;
-
     min-height: 100vh;
-
     padding: 16px 12px 48px;
-
     background: linear-gradient(
         150deg,
         #ffe8f0,
@@ -264,44 +215,32 @@ h1 {
     position: sticky;
     top: 0;
     z-index: 5;
-
     margin: -16px -12px 18px;
     padding: 17px 14px 12px;
-
     background: rgba(255,235,243,.96);
-
     backdrop-filter: blur(12px);
-
     border-bottom: 1px solid #e9bfd0;
 }
 
 .results-brand {
     text-align: center;
-
     font-size: 25px;
     font-weight: bold;
-
     color: #a84f78;
-
     margin-bottom: 14px;
 }
 
-/* GOOGLE STYLE SEARCH BAR */
+/* SEARCH BAR */
 
 .fake-search {
     display: flex;
     align-items: center;
     gap: 12px;
-
     min-height: 49px;
-
     padding: 0 16px;
-
     background: white;
-
     border: 1px solid #f1c8d9;
     border-radius: 30px;
-
     box-shadow: 0 3px 12px rgba(165,83,119,.1);
 }
 
@@ -312,13 +251,10 @@ h1 {
 
 .fake-search .query {
     flex: 1;
-
     text-align: right;
     direction: rtl;
-
     font-size: 15px;
     color: #755363;
-
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -329,12 +265,9 @@ h1 {
 .search-tabs {
     display: flex;
     gap: 25px;
-
     overflow: hidden;
     white-space: nowrap;
-
     padding: 15px 8px 0;
-
     color: #9c7185;
     font-size: 14px;
 }
@@ -345,9 +278,7 @@ h1 {
 
 .search-tabs .selected {
     color: #a13e70;
-
     border-bottom: 3px solid #d85c91;
-
     font-weight: bold;
 }
 
@@ -355,26 +286,21 @@ h1 {
 
 .results-heading {
     text-align: center;
-
     font-family: Georgia, serif;
     font-size: 25px;
     font-weight: 500;
-
     color: #914666;
-
     margin: 15px 0;
 }
 
 .result-label {
     text-align: center;
-
     color: #a16c84;
     font-size: 13px;
-
     margin-bottom: 20px;
 }
 
-/* GOOGLE IMAGES STYLE GRID */
+/* GOOGLE IMAGES STYLE */
 
 .photo-list {
     column-count: 2;
@@ -383,30 +309,20 @@ h1 {
 
 .photo-card {
     display: inline-block;
-
     width: 100%;
-
     margin-bottom: 11px;
-
     break-inside: avoid;
-
     overflow: hidden;
-
     border-radius: 15px;
-
     background: white;
-
     box-shadow: 0 5px 15px rgba(160,77,116,.1);
 }
 
 .photo-card img {
     display: block;
-
     width: 100%;
     height: auto;
-
     object-fit: cover;
-
     background: #fcebf2;
 }
 
@@ -414,22 +330,15 @@ h1 {
 
 .love-message {
     margin-top: 30px;
-
     padding: 26px 20px;
-
     background: rgba(255,255,255,.85);
-
     border: 1px solid white;
     border-radius: 23px;
-
     box-shadow: 0 8px 25px rgba(160,77,116,.1);
-
     color: #70475a;
-
     font-family: Georgia, serif;
     font-size: 19px;
     line-height: 2;
-
     text-align: center;
     direction: rtl;
 }
@@ -438,20 +347,16 @@ h1 {
 
 .signature {
     margin-top: 22px;
-
     text-align: right;
     direction: ltr;
-
     color: #d83d83;
-
     font-family: "Brush Script MT", cursive;
     font-size: 30px;
 }
 
-/* MOBILE AND DESKTOP */
+/* RESPONSIVE */
 
 @media (min-width:700px) {
-
     .photo-list {
         column-gap: 16px;
     }
@@ -464,11 +369,9 @@ h1 {
         padding-left: 22px;
         padding-right: 22px;
     }
-
 }
 
 @media (max-width:480px) {
-
     .container {
         padding: 38px 16px;
     }
@@ -476,11 +379,9 @@ h1 {
     .love-message {
         font-size: 17px;
     }
-
 }
 
 </style>
-
 </head>
 
 <body>
@@ -543,8 +444,6 @@ h1 {
 
     <div class="results-wrap">
 
-        <!-- TOP SEARCH BAR -->
-
         <div class="results-top">
 
             <div class="results-brand">
@@ -579,9 +478,6 @@ h1 {
 
         </div>
 
-
-        <!-- RESULTS TITLE -->
-
         <h2 class="results-heading">
             The Best Thing to Welcome 2027 ♡
         </h2>
@@ -590,15 +486,9 @@ h1 {
             My favorite moments with you
         </p>
 
-
-        <!-- PHOTOS -->
-
         <div class="photo-list" id="photoList">
 
         </div>
-
-
-        <!-- LOVE MESSAGE -->
 
         <div class="love-message">
 
@@ -697,7 +587,7 @@ for(let i=1;i<=10;i++) {
 
     const img = document.createElement("img");
 
-    // Images are currently uploaded in the repository root
+    // Images are in the repository root
 
     img.src = `${i}.jpg`;
 
@@ -728,14 +618,16 @@ for(let i=1;i<=10;i++) {
 }
 
 
-/* SEARCH BUTTON */
+/* SEARCH BUTTON AND MUSIC */
 
 document.getElementById("searchButton")
 .addEventListener("click",function() {
 
     const song = document.getElementById("loveSong");
 
-    // Start music after the user clicks Search
+    // Start music from second 13
+
+    song.currentTime = 13;
 
     song.play().catch(function(error) {
 
@@ -770,5 +662,4 @@ document.getElementById("searchButton")
 </script>
 
 </body>
-
 </html>
