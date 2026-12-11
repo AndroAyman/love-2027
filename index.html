@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: #ffe8f0;
+    color: #85445f;
+    overflow-x: hidden;
+}
+
+/* FIRST SCREEN */
+
+#welcome {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg,#fff0f5,#ffe1ed,#fff5f8);
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 45px 20px;
+    background: rgba(255,255,255,0.35);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 30px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 15px 45px rgba(200,90,140,.12);
+    z-index: 2;
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #b56b87;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(27px,6vw,42px);
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 35px;
+    color: #914666;
+}
+
+/* SEARCH BOX */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #f4c7d9;
+    border-radius: 18px;
+    padding: 18px;
+    min-height: 65px;
+    margin-bottom: 28px;
+    box-shadow: 0 7px 20px rgba(180,90,130,.1);
+}
+
+.search-icon {
+    font-size: 24px;
+    color: #dc82a5;
+    margin-right: 12px;
+}
+
+#typedText {
+    font-size: 17px;
+    color: #73515f;
+    text-align: right;
+    direction: rtl;
+    flex: 1;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 20px;
+    background: #ed6b9f;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* SEARCH BUTTON */
+
+#searchButton {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 45px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(135deg,#ff70ad,#ed2784);
+    box-shadow: 0 8px 25px rgba(237,39,132,.3);
+    cursor: pointer;
+    animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+}
+
+.note {
+    margin-top: 25px;
+    color: #b17d93;
+    font-size: 13px;
+}
+
+/* FALLING HEARTS AND SNOW */
+
+.falling {
+    position: absolute;
+    top: -40px;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .35;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* LOADING SCREEN */
+
+#loading {
+    display: none;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #fff0f5;
+}
+
+.loader {
+    width: 55px;
+    height: 55px;
+    border: 5px solid #f8cddd;
+    border-top-color: #ed3989;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    margin-top: 25px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #914666;
+}
+
+/* RESULTS SCREEN */
+
+#results {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px 55px;
+    background: linear-gradient(150deg,#ffe8f0,#ffdfeb,#fff0f5);
+}
+
+.results-wrap {
+    max-width: 900px;
+    width: 100%;
+    margin: auto;
+}
+
+.results-heading {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(25px,5vw,36px);
+    color: #914666;
+    margin: 10px 0 15px;
+}
+
+.result-label {
+    text-align: center;
+    color: #a16c84;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* PHOTOS GRID */
+
+.photo-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.photo-card {
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid white;
+    box-shadow: 0 6px 20px rgba(160,77,116,.12);
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.photo-caption {
+    text-align: center;
+    padding: 10px;
+    color: #9a7182;
+    font-size: 12px;
+}
+
+/* LOVE MESSAGE */
+
+.love-message {
+    margin-top: 35px;
+    padding: 28px 22px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid white;
+    border-radius: 24px;
+    box-shadow: 0 8px 28px rgba(160,77,116,.1);
+    color: #70475a;
+    font-family: Georgia,serif;
+    font-size: clamp(17px,3.8vw,21px);
+    line-height: 2;
+    text-align: center;
+    direction: rtl;
+}
+
+.signature {
+    margin-top: 25px;
+    text-align: right;
+    direction: ltr;
+    color: #d83d83;
+    font-family: 'Brush Script MT',cursive;
+    font-size: 30px;
+}
+
+@media(max-width:480px) {
+    .photo-list {
+        gap: 10px;
+    }
+
+    .photo-card img {
+        height: 175px;
+    }
+
+    .container {
+        padding: 38px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+
+<section id="welcome">
+
+    <div class="container">
+
+        <p class="subtitle">
+            A Little Christmas Surprise
+        </p>
+
+        <h1>
+            The Search for the Best Thing to Welcome 2027
+        </h1>
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <div id="typedText"></div>
+        </div>
+
+        <button id="searchButton">
+            Search
+        </button>
+
+        <p class="note">
+            Made with love, just for you ♡
+        </p>
+
+    </div>
+
+</section>
+
+<!-- LOADING SCREEN -->
+
+<section id="loading">
+
+    <div>
+        <div class="loader"></div>
+
+        <p class="loading-text">
+            Searching for something special...
+        </p>
+    </div>
+
+</section>
+
+<!-- RESULTS SCREEN -->
+
+<section id="results">
+
+    <div class="results-wrap">
+
+        <h2 class="results-heading">
+            The Best Thing to Welcome 2027 ♡
+        </h2>
+
+        <p class="result-label">
+            My Favorite Moments With You
+        </p>
+
+        <div class="photo-list" id="photoList">
+        </div>
+
+        <div class="love-message">
+
+            انتي فعلا احلي حاجه هدخل بيها السنه الجديده و اتمني اخرج من السنه بيكي برضو و تكملي معايا سنين عمري كلها و تفضلي الحضن و البيت الدافي اللي بدخل فيه يا احلي و اجمل واحده شافتها عنيا طول عمري و مش هشوف حد زيك بعدك ابدا... بحبك و هفضل احبك طول عمري يا ضلعي اللي متاخد مني 🫂❤️
+
+            <div class="signature">
+                Your love, Andro
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MUSIC -->
+
+<audio id="loveSong" src="music.mp3" loop></audio>
+
+<script>
+
+// TYPING EFFECT
+
+const phrase = "احلي حاجه ادخلي بيها 2027🎄🎅";
+
+const typedText = document.getElementById("typedText");
+
+let index = 0;
+
+function typeText() {
+
+    if(index <= phrase.length) {
+
+        typedText.innerHTML =
+            phrase.substring(0,index) +
+            '<span class="cursor"></span>';
+
+        index++;
+
+        setTimeout(typeText,100);
+    }
+
+}
+
+setTimeout(typeText,700);
+
+
+// FALLING DECORATIONS
+
+const symbols = ["♡","💕","❄","✧","❅"];
+
+for(let i=0;i<35;i++) {
+
+    const item = document.createElement("span");
+
+    item.className = "falling";
+
+    item.innerHTML =
+        symbols[Math.floor(Math.random()*symbols.length)];
+
+    item.style.left = Math.random()*100 + "%";
+
+    item.style.animationDuration =
+        (9 + Math.random()*13) + "s";
+
+    item.style.animationDelay =
+        (-Math.random()*20) + "s";
+
+    item.style.fontSize =
+        (14 + Math.random()*20) + "px";
+
+    item.style.color =
+        Math.random() > .5 ? "#e88eaf" : "#ffffff";
+
+    document.getElementById("welcome")
+        .appendChild(item);
+
+}
+
+
+// CREATE 10 PHOTOS
+
+const photoList = document.getElementById("photoList");
+
+for(let i=1;i<=10;i++) {
+
+    const card = document.createElement("div");
+
+    card.className = "photo-card";
+
+    const img = document.createElement("img");
+
+    img.src = `photos/${i}.jpg`;
+
+    img.alt = `Our memory ${i}`;
+
+    img.loading = "lazy";
+
+    img.onerror = function() {
+        this.style.display = "none";
+        const placeholder = document.createElement("div");
+        placeholder.style.cssText =
+            "height:175px;display:grid;place-items:center;color:#bd8ba0;padding:10px;text-align:center;";
+        placeholder.textContent = `Add photos/${i}.jpg`;
+        card.insertBefore(placeholder, card.firstChild);
+    };
+
+    const caption = document.createElement("div");
+
+    caption.className = "photo-caption";
+
+    caption.innerHTML = "A Favorite Moment ♡";
+
+    card.appendChild(img);
+
+    card.appendChild(caption);
+
+    photoList.appendChild(card);
+
+}
+
+
+// SEARCH BUTTON
+
+document.getElementById("searchButton")
+.addEventListener("click",function() {
+
+    const song = document.getElementById("loveSong");
+
+    song.play().catch(error => {
+        console.log("Audio could not start:",error);
+    });
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("loading").style.display = "flex";
+
+    window.scrollTo(0,0);
+
+    setTimeout(function() {
+
+        document.getElementById("loading").style.display = "none";
+
+        document.getElementById("results").style.display = "block";
+
+        window.scrollTo(0,0);
+
+    },2600);
+
+});
+
+</script>
+
+</body>
+</html>
